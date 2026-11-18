@@ -1,2 +1,44 @@
-# claude-skill-character-scenes
-Claude skill: Gemini, Flow and Higgsfield prompts for consistent AI characters: reference sheets, pixel versions, scenes and 8-second videos
+# Character scenes: a Claude skill for consistent AI characters
+
+A [Claude skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that writes the prompts for keeping the same AI character looking the same from a reference sheet to a scene photo to a short video. Claude writes the prompts. You run them in Google Gemini (Nano Banana Pro for images, Veo for video), Google Flow or Higgsfield.
+
+## What it does
+
+The skill works in four modes. Each can be used on its own, and the output of one is the reference for the next.
+
+| Mode | Makes | Needs |
+| --- | --- | --- |
+| 1 Character | one realistic four-panel reference sheet (face front, face side, full body front with no head, full body back) | name, role, look, outfit, face |
+| 2 Pixel | a pixel-art version of the character, and its SVG | the realistic sheet |
+| 3 Scene | an empty set, then optionally a scene photo with the characters placed in it | place, mood, who stands where |
+| 4 Video | 8-second shots, with or without a spoken line | the set, the sheets or a scene photo |
+
+Before writing a prompt, Claude asks for the missing details in up to four questions. Every question has an **Auto** option, so you can let Claude choose and change anything afterwards.
+
+It also covers the things that usually go wrong:
+
+- faces that drift between panels, scenes and clips
+- characters drawn bald, or with a beard in a panel meant to have no head
+- logos and branded clothing, attached as reference images in a fixed order
+- modest Gulf dress for women, and Gulf national dress described by shape so the model draws it right
+- the limits of the tools: about 5 people per image, 3 reference images and 8 seconds per Veo clip
+- spoken lines in Arabic or English, one speaker per shot, subtitles added in the edit
+
+## Install
+
+**Claude.ai or the Claude desktop app:** download this repository as a zip, then upload it in Settings > Capabilities > Skills.
+
+**Claude Code:** copy the folder into `~/.claude/skills/character-scenes/`.
+
+Then ask Claude for something like "make a character sheet for an IT support agent", "make a pixel version of her", "an empty office set for two people" or "an 8-second clip where he says hello".
+
+## Your own settings
+
+Add a `personal.md` file beside `SKILL.md` to set your defaults: where your sheets and SVGs are filed, the spoken language for videos, and any recurring cast of characters. The skill reads it first. Keep it out of any public copy.
+
+## Files
+
+- `SKILL.md`: the skill: modes, intake questions and prompt templates
+- `references/sheet-prompt.md`: the full reference-sheet prompt, with wording that works and fix-up follow-ups
+- `references/pixel-characters.md`: the pixel-art prompt and the steps to turn the PNG into a clean SVG
+
