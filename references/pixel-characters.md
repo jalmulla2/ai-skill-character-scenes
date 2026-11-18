@@ -4,7 +4,7 @@
 
 Every character is `Base Figure Pixel.svg` dressed: bald, bare-chested, grey shorts, bare feet, a round head about half the height, dot eyes, a one-block dark outline `#25251D`, one shade step. Headwear and props stay inside a 60 x 76 block box (`Base Figure Template (box).png`).
 
-## Drawing one in Gemini
+## Drawing one
 
 Attach, in order:
 1. his realistic sheet
@@ -15,9 +15,17 @@ Attach, in order:
 Dress this pixel figure as the character in image 1. Keep the figure's head size, face, body, arms, hands and feet exactly as they are. Same canvas, same block size and same position. Keep all headwear and props inside the dashed box (60 x 76 blocks) and do not draw the box. Flat colours, dot eyes, the same grey ground shadow. Use only these colours: [hex codes for the character].
 ```
 
-Gemini often keeps its old proportions inside an existing chat; if so, start a new chat with the template.
+Image models often keep their old proportions inside an existing chat; if so, start a new chat with the template.
 
-## Converting the PNG to SVG (Claude)
+## Converting the PNG to SVG
+
+If you can run Python, run the script beside this skill (it needs only numpy and Pillow):
+
+```
+python scripts/pixel_to_svg.py "<image>.png" "<Name>"
+```
+
+It writes `<Name> Pixel.svg` and `<Name> Lineup.png` (the character beside the base figure, same body scale, same floor line) next to the image, following the steps below. Show the lineup and check it. If you can't run Python, follow the same steps by hand, or hand the PNG to an assistant that can.
 
 1. Detect the block grid from edge peaks: usually about 20 px blocks on a 2048 px image, sometimes 16 or 20.5.
 2. Sample the median colour of each cell centre.

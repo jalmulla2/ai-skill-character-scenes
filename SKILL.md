@@ -1,11 +1,11 @@
 ---
 name: "character-scenes"
-description: "Writes Gemini, Flow and Higgsfield prompts for consistent AI characters in four modes: Character, Pixel, Scene and Video. Asks for missing details or fills them in Auto. Use for characters, pixel versions, scenes or AI video."
+description: "Makes consistent AI characters in four modes: Character, Pixel, Scene and Video. Generates the images where it can, otherwise writes Gemini, Flow or Higgsfield prompts. Asks or uses Auto."
 ---
 
-# Character scenes (Gemini)
+# Character scenes
 
-Claude writes the prompts; the user runs them in Gemini (Nano Banana Pro for images, Veo for video), Flow or Higgsfield. Four modes, each usable on its own. The output of one mode is the reference for the next.
+This skill works in any assistant that loads skills, such as Claude or Gemini. If you can generate images or video in this chat, make them yourself (Nano Banana Pro for images, Veo for video) and show the prompt you used under the result. Otherwise write the prompt for the user to run in Gemini, Flow or Higgsfield, with the images to attach in order. Four modes, each usable on its own. The output of one mode is the reference for the next.
 
 If `personal.md` exists in this folder, read it first; it overrides the defaults in this file (where files go, the default spoken language, any recurring cast).
 
@@ -25,7 +25,7 @@ Take the mode from the ask: "make a character" or "create him/her" = Character; 
 Each mode has a short list of details (below). Before writing a prompt:
 
 1. Take every detail already given in the conversation or visible on an existing sheet or photo. Never ask again for those.
-2. Ask for the rest once, in one AskUserQuestion call (plain text if that tool is absent): at most 4 questions, the most decisive first, grouped as listed under each mode. Every question offers **Auto (you choose)** as an option.
+2. Ask for the rest once, in one message (or one call of a question tool, if you have one): at most 4 questions, the most decisive first, grouped as listed under each mode. Every question offers **Auto (you choose)** as an option.
 3. "Auto", "you decide" or no answer while he is away: fill the missing details yourself and list your choices in one line above the prompt, so the user can change any.
 4. "Auto for the rest" or "auto for the look" applies Auto to those details only.
 5. A detail that changes everything downstream (gender, outfit type, number of characters) is never guessed silently: ask, or state it first in the Auto line.
@@ -82,7 +82,7 @@ Use the template in [references/sheet-prompt.md](references/sheet-prompt.md): fo
 
 ## Mode 2: Pixel
 
-Every pixel character is the base figure dressed, drawn in Gemini from the realistic sheet and the boxed template, then converted to SVG by Claude. Prompt and conversion steps: [references/pixel-characters.md](references/pixel-characters.md).
+Every pixel character is the base figure dressed, drawn in Gemini from the realistic sheet and the boxed template, then converted to SVG with `scripts/pixel_to_svg.py`. Prompt and conversion steps: [references/pixel-characters.md](references/pixel-characters.md).
 
 ## Mode 3: Scene
 
