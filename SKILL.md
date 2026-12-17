@@ -1,6 +1,6 @@
 ---
 name: "character-scenes"
-description: "Makes consistent AI characters in four modes: Character, Pixel, Scene and Video, for any image or video model. Generates the images where it can, otherwise writes prompts to run in any model. Asks or uses Auto."
+description: "Makes consistent AI characters in four modes (Character, Pixel, Scene, Video) for any image or video model, generating images or writing prompts. Use for characters, pixel versions, scenes or AI video."
 ---
 
 # Character scenes
@@ -53,7 +53,7 @@ Also settle the **use**: a recurring cast or a one-off project (decides where fi
 ### Video details (four questions)
 
 1. Which images exist (set, sheets, scene photo). Simple route unless the user asks for multi-angle shots.
-2. Who is in the shot and who speaks; the exact line, or the message to put into words. Language: ask (Auto: the language of the conversation); subtitles are added in the edit.
+2. Who is in the shot and who speaks; the exact line, or the message to put into words. Language: ask (Auto: the language of the conversation); subtitles are added in the edit, in the spoken language and a second one if the audience needs it.
 3. What happens: actions, gestures and facial expressions (smiles warmly, raises his eyebrows in surprise, nods, winks), camera move and sound.
 4. How many clips, and how long each.
 
@@ -82,7 +82,7 @@ Use the template in [references/sheet-prompt.md](references/sheet-prompt.md): fo
 
 ## Mode 2: Pixel
 
-Every pixel character is the base figure dressed, drawn in Gemini from the realistic sheet and the boxed template, then converted to SVG with `scripts/pixel_to_svg.py`. Prompt and conversion steps: [references/pixel-characters.md](references/pixel-characters.md).
+Every pixel character is the base figure dressed, drawn in an image model from the realistic sheet and the boxed template, then converted to SVG with `scripts/pixel_to_svg.py`. Prompt and conversion steps: [references/pixel-characters.md](references/pixel-characters.md).
 
 ## Mode 3: Scene
 
@@ -131,7 +131,7 @@ Use this route unless the user asks for multi-angle shots. It keeps characters a
 - **If the model uses image 1 as the first frame**, the clip opens on the empty set: have people enter in the first second, or animate a still of them already in place. If the model can continue or extend a clip, use that to join clips.
 - **Cost:** before generating anything that spends credits, quote the cost per clip and for the whole plan.
 - **Sound:** keep the model's music if it fits. Leave the narrator out of the clips.
-- **Voice-over:** write one prompt for the whole video. Give each clip its own line with the clip's name and start time, and finish every line before the next clip begins. Use short lines of about 2 words per second. Close with the end card lines (who it is from, the occasion). Add a voice note: the speaker, the tone, the language and the accent. Give the subtitles under it.
+- **Voice-over:** write one prompt for the whole video. Give each clip its own line with the clip's name and start time, and finish every line before the next clip begins. Use short lines of about 2 words per second. Close with the end card lines (who it is from, the occasion). Add a voice note: the speaker, the tone, the language and the accent. Give the subtitles under it, one line per voice-over line, in both languages when the video is bilingual.
 - **Plan file:** one document with the clips in order and, for each clip, the images to attach, the length and the prompt, then the voice-over.
 
 ### Multi-angle routes (when the user asks)
@@ -175,12 +175,12 @@ These come from past runs in specific models. Check the limits of whatever model
 
 - Nano Banana Pro holds up to **5 people** from up to 14 reference images. More than 5 in one image drift: build in steps (5 first, then add the rest by editing).
 - Veo takes up to **3 reference images** and makes **8-second** clips. For more than 2 characters, animate a finished scene photo instead of the separate sheets.
-- One Gemini chat per character sheet, so faces don't carry over. Follow-up edits go in the same chat, but after two failed edits start a new chat with the full prompt.
+- One chat per character sheet, so faces don't carry over. Follow-up edits go in the same chat, but after two failed edits start a new chat with the full prompt.
 - Never attach photos of real people, especially children, as references; describe the outfit instead. A product photo of clothing with no one wearing it is fine.
 
 ## Where things go
 
-Keep one realistic sheet per character, named `<Name> Character Sheet.jpg`; a new sheet replaces the old one. Keep a short written description of each recurring character and change it first, then redo the sheet and pixel version from it. One-off project characters live with that project, apart from the recurring cast. Downloads from Gemini arrive as `Gemini_Generated_Image_xxxx.jpg`: open each to see who it is, then rename and file it.
+Keep one realistic sheet per character, named `<Name> Character Sheet.jpg`; a new sheet replaces the old one. Keep a short written description of each recurring character and change it first, then redo the sheet and pixel version from it. One-off project characters live with that project, apart from the recurring cast. Downloads often arrive with generic names (such as `Gemini_Generated_Image_xxxx.jpg`): open each to see who it is, then rename and file it.
 
 ## Checklist
 
@@ -193,5 +193,6 @@ Keep one realistic sheet per character, named `<Name> Character Sheet.jpg`; a ne
 - [ ] Sheet checked (faces match across panels, props, colours, logo, no extra emblems, dress details) and filed as "<Name> Character Sheet.jpg"
 - [ ] Pixel: base figure kept, inside the box, lineup checked, filed
 - [ ] Scene: empty set with a named spot per character; logos only if asked; scene photo images in the stated order, ≤ 5 people per generation
-- [ ] Video: route matches the images; expressions written as visible actions; one speaker per shot; line within the word limit; "No text, no subtitles"; subtitle given
+- [ ] Video (Simple route): empty set + sheets only; one locked angle and one action per clip; nobody sits down, stands up or moves furniture; nobody touches the set; continuity guards; cost quoted; one timed voice-over for the whole video with subtitles
+- [ ] Video (multi-angle): route matches the images; expressions written as visible actions; one speaker per shot; line within the word limit; "No text, no subtitles"; subtitle given
 ```
