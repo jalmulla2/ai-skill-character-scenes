@@ -14,11 +14,11 @@ If `personal.md` exists in this folder, read it first; it overrides the defaults
 | 1 Character | one realistic four-panel sheet | the details below; optional clothing or logo reference images |
 | 2 Pixel | a pixel version and its SVG | the realistic sheet |
 | 3 Scene | an empty set, and optionally a scene photo with the characters placed | set details; the sheets, for placement |
-| 4 Video | clips; default is the Simple route (one locked angle per clip) | the empty set and the character sheets |
+| 4 Video | clips; default is the Simple route (one locked angle per clip), or a motion-graphics video built in code | the empty set and the character sheets; for motion graphics, a style reference and brand assets |
 
 ## Choosing the mode
 
-Take the mode from the ask: "make a character" or "create him/her" = Character; "pixel version" = Pixel; "the office / room / set / background" = Scene; "video / animate / clip / make him say" = Video. An ask that spans several runs them in order, one mode per reply, so the user can run each prompt before the next. If the mode is unclear, ask which one.
+Take the mode from the ask: "make a character" or "create him/her" = Character; "pixel version" = Pixel; "the office / room / set / background" = Scene; "video / animate / clip / make him say / motion graphics" = Video. An ask that spans several runs them in order, one mode per reply, so the user can run each prompt before the next. If the mode is unclear, ask which one.
 
 ## Intake: ask, or Auto
 
@@ -134,6 +134,19 @@ Use this route unless the user asks for multi-angle shots. It keeps characters a
 - **Voice-over:** write one prompt for the whole video. Give each clip its own line with the clip's name and start time, and finish every line before the next clip begins. Use short lines of about 2 words per second. Close with the end card lines (who it is from, the occasion). Add a voice note: the speaker, the tone, the language and the accent. Give the subtitles under it, one line per voice-over line, in both languages when the video is bilingual.
 - **Plan file:** one document with the clips in order and, for each clip, the images to attach, the length and the prompt, then the voice-over.
 
+### Motion-graphics route (animation built in code)
+
+Use this when the user wants an animated video (vector art, line art, paper cut, kinetic text) rather than AI footage, or when AI clips keep drifting. The assistant draws and animates it in code and renders the video itself; no image or video model is needed, and the same characters and sets can be redrawn in the chosen style.
+
+1. **Reference first.** Ask for one animation the user likes (a link, a saved video or screenshots). Describe its pacing, layout, typography, transitions and palette, then adapt those principles. Never copy its assets, characters or brand.
+2. **Brief:** audience, message, brand (colours, fonts, logo), duration and format (16:9, 9:16 or 1:1), on-screen language(s), sound.
+3. **Style options:** the same frame in three to five contrasting styles in the brand palette, on one board, so the user picks a direction before any animation.
+4. **Storyboard:** one line per scene with time, visual, on-screen text and voice-over line.
+5. **Short test:** a 5-second test or the first batch (title plus one scene). Ask for changes (speed, transitions, text size) before building the rest.
+6. **Batches, then the full video:** build the rest in batches the user checks, then render the full video at the agreed size and frame rate. Keep the source scripts beside the video so any scene can be changed and re-rendered.
+
+Any animation library works (for example a browser library, an SVG or Python renderer, or a video-in-code framework). Check a third-party tool's code before installing it.
+
 ### Multi-angle routes (when the user asks)
 
 Pick the route from the images the user has:
@@ -194,5 +207,6 @@ Keep one realistic sheet per character, named `<Name> Character Sheet.jpg`; a ne
 - [ ] Pixel: base figure kept, inside the box, lineup checked, filed
 - [ ] Scene: empty set with a named spot per character; logos only if asked; scene photo images in the stated order, ≤ 5 people per generation
 - [ ] Video (Simple route): empty set + sheets only; one locked angle and one action per clip; nobody sits down, stands up or moves furniture; nobody touches the set; continuity guards; cost quoted; one timed voice-over for the whole video with subtitles
+- [ ] Video (motion graphics): reference analysed, not copied; style picked from options; storyboard; short test approved before the full build
 - [ ] Video (multi-angle): route matches the images; expressions written as visible actions; one speaker per shot; line within the word limit; "No text, no subtitles"; subtitle given
 ```
