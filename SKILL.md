@@ -138,11 +138,13 @@ Use this route unless the user asks for multi-angle shots. It keeps characters a
 
 Use this when the user wants an animated video (vector art, line art, paper cut, kinetic text) rather than AI footage, or when AI clips keep drifting. The assistant draws and animates it in code and renders the video itself; no image or video model is needed, and the same characters and sets can be redrawn in the chosen style.
 
-1. **Reference first.** Ask for one animation the user likes (a link, a saved video or screenshots). Describe its pacing, layout, typography, transitions and palette, then adapt those principles. Never copy its assets, characters or brand.
+Read [references/motion-design.md](references/motion-design.md) first: it holds the style card, the rules that keep scenes from looking like slides, the character rules and the review loop.
+
+1. **Reference first.** Ask for one animation the user likes (a link, a saved video or screenshots). Write its style card (palette, type, motion, rhythm, layout, signature moves), then adapt those principles. Never copy its assets, characters or brand.
 2. **Brief:** audience, message, brand (colours, fonts, logo), duration and format (16:9, 9:16 or 1:1), on-screen language(s), sound.
 3. **Style options:** the same frame in three to five contrasting styles in the brand palette, on one board, so the user picks a direction before any animation.
 4. **Storyboard:** one line per scene with time, visual, on-screen text and voice-over line.
-5. **Short test:** a 5-second test or the first batch (title plus one scene). Ask for changes (speed, transitions, text size) before building the rest.
+5. **Prove the look, then a short test:** style frames (and a cast lineup if there are characters), then a 5-second test or the first batch. Run the review loop on every batch before sending it.
 6. **Batches, then the full video:** build the rest in batches the user checks, then render the full video at the agreed size and frame rate. Keep the source scripts beside the video so any scene can be changed and re-rendered.
 
 Any animation library works (for example a browser library, an SVG or Python renderer, or a video-in-code framework). Check a third-party tool's code before installing it.
@@ -207,6 +209,6 @@ Keep one realistic sheet per character, named `<Name> Character Sheet.jpg`; a ne
 - [ ] Pixel: base figure kept, inside the box, lineup checked, filed
 - [ ] Scene: empty set with a named spot per character; logos only if asked; scene photo images in the stated order, ≤ 5 people per generation
 - [ ] Video (Simple route): empty set + sheets only; one locked angle and one action per clip; nobody sits down, stands up or moves furniture; nobody touches the set; continuity guards; cost quoted; one timed voice-over for the whole video with subtitles
-- [ ] Video (motion graphics): reference analysed, not copied; style picked from options; storyboard; short test approved before the full build
+- [ ] Video (motion graphics): style card written, reference not copied; style picked from options; storyboard; style frames and cast lineup checked; review loop run on every batch; no slide-like scenes
 - [ ] Video (multi-angle): route matches the images; expressions written as visible actions; one speaker per shot; line within the word limit; "No text, no subtitles"; subtitle given
 ```
