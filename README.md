@@ -1,6 +1,6 @@
 # Character scenes: an AI skill for consistent characters
 
-A skill for Claude and Gemini that keeps the same AI character looking the same from a reference sheet to a scene photo to a short video. In Gemini it makes the images itself (Nano Banana Pro for images, Veo for video). In Claude it writes the prompts, and you run them in Google Gemini, Google Flow or Higgsfield. Video routes that need several reference images are always written as prompts for Flow or Higgsfield.
+A skill for Claude, Gemini or any assistant that loads skills. It keeps the same AI character looking the same from a reference sheet to a scene photo to a short video. Where the assistant can generate images or video, it makes them itself. Otherwise it writes the prompts, and you run them in whichever image or video model you prefer. The prompts aren't tied to any one tool.
 
 ## What it does
 
@@ -11,7 +11,7 @@ The skill works in four modes. Each can be used on its own, and the output of on
 | 1 Character | one realistic four-panel reference sheet (face front, face side, full body front with no head, full body back) | name, role, look, outfit, face |
 | 2 Pixel | a pixel-art version of the character, and its SVG | the realistic sheet |
 | 3 Scene | an empty set, then optionally a scene photo with the characters placed in it | place, mood, who stands where |
-| 4 Video | 8-second shots, with or without a spoken line | the set, the sheets or a scene photo |
+| 4 Video | clips with one locked camera angle each (the default Simple route), or multi-angle shots on request | the empty set and the character sheets |
 
 Before each step, the assistant asks for the missing details in up to four questions. Every question has an **Auto** option, so you can let it choose and change anything afterwards.
 
@@ -21,7 +21,7 @@ It also covers the things that usually go wrong:
 - characters drawn bald, or with a beard in a panel meant to have no head
 - logos and branded clothing, attached as reference images in a fixed order
 - modest Gulf dress for women, and Gulf national dress described by shape so the model draws it right
-- the limits of the tools: about 5 people per image, 3 reference images and 8 seconds per Veo clip
+- a simple default for video: one locked camera angle per clip, no moving furniture, and a background that is scenery only, so characters and props stay consistent
 - spoken lines in Arabic or English, one speaker per shot, subtitles added in the edit
 
 ## Install

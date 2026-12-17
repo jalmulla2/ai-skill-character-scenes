@@ -1,11 +1,11 @@
 ---
 name: "character-scenes"
-description: "Makes consistent AI characters in four modes: Character, Pixel, Scene and Video. Generates the images where it can, otherwise writes Gemini, Flow or Higgsfield prompts. Asks or uses Auto."
+description: "Makes consistent AI characters in four modes: Character, Pixel, Scene and Video, for any image or video model. Generates the images where it can, otherwise writes prompts to run in any model. Asks or uses Auto."
 ---
 
 # Character scenes
 
-This skill works in any assistant that loads skills, such as Claude or Gemini. If you can generate images or video in this chat, make them yourself (Nano Banana Pro for images, Veo for video) and show the prompt you used under the result. Otherwise write the prompt for the user to run in Gemini, Flow or Higgsfield, with the images to attach in order. Four modes, each usable on its own. The output of one mode is the reference for the next.
+This skill works in any assistant that loads skills, and its prompts work in any image or video model. If you can generate images or video in this chat, make them yourself and show the prompt you used under the result. Otherwise write the prompt for the user to run in the model of their choice, with the images to attach in order. Write every prompt so it works anywhere: say what each attached image is, and never rely on one tool's features or names. Notes about specific tools further down are tips from past runs, not requirements. Four modes, each usable on its own. The output of one mode is the reference for the next.
 
 If `personal.md` exists in this folder, read it first; it overrides the defaults in this file (where files go, the default spoken language, any recurring cast).
 
@@ -14,7 +14,7 @@ If `personal.md` exists in this folder, read it first; it overrides the defaults
 | 1 Character | one realistic four-panel sheet | the details below; optional clothing or logo reference images |
 | 2 Pixel | a pixel version and its SVG | the realistic sheet |
 | 3 Scene | an empty set, and optionally a scene photo with the characters placed | set details; the sheets, for placement |
-| 4 Video | 8-second shots | the photos: set, sheets or a scene photo |
+| 4 Video | clips; default is the Simple route (one locked angle per clip) | the empty set and the character sheets |
 
 ## Choosing the mode
 
@@ -52,10 +52,10 @@ Also settle the **use**: a recurring cast or a one-off project (decides where fi
 
 ### Video details (four questions)
 
-1. Which images exist (set, sheets, scene photo) and the tool (Flow, Gemini app, Higgsfield).
+1. Which images exist (set, sheets, scene photo). Simple route unless the user asks for multi-angle shots.
 2. Who is in the shot and who speaks; the exact line, or the message to put into words. Language: ask (Auto: the language of the conversation); subtitles are added in the edit.
 3. What happens: actions, gestures and facial expressions (smiles warmly, raises his eyebrows in surprise, nods, winks), camera move and sound.
-4. How many 8-second shots.
+4. How many clips, and how long each.
 
 ## Mode 1: Character
 
@@ -117,13 +117,32 @@ For comedy, write a clear contrast in one frame: one character oblivious, the ot
 
 ## Mode 4: Video
 
+### Default: the Simple route
+
+Use this route unless the user asks for multi-angle shots. It keeps characters and props consistent in any video model.
+
+- **Inputs:** image 1 is the empty set (Mode 3a) and the character sheets follow, in the order the prompt names them. Attach no frames that already have people in them.
+- **One locked camera angle per clip:** "One continuous N-second shot from the camera angle of image 1. The camera is locked on a tripod and never moves, cuts or changes angle."
+- **One action per clip**, finished by the end, so cuts between clips are clean. Merge story beats that share a place into one clip, so the video needs fewer clips.
+- **At most 2 or 3 faces per clip.** More people are shown from behind.
+- **No furniture that moves.** People who sit are already seated from the first moment and stay seated, and people who stand stay standing. The set has exactly as many chairs as people. Never have someone walk in and sit down, because models add chairs and make people jump around. A meeting room with everyone seated works well.
+- **The background is scenery only.** The set can be full of detail, but the characters never touch, pick up or move anything in it. A prop they use is already in their hands or in front of them at the start. Write: "They never touch, pick up, move or use anything in the room; every object stays exactly where it is in image 1."
+- **Continuity guards:** "Each person stays one continuous person in one place: nobody vanishes, reappears or swaps places." "Never show the sheets, their grey backgrounds or their panels."
+- **If the model uses image 1 as the first frame**, the clip opens on the empty set: have people enter in the first second, or animate a still of them already in place. If the model can continue or extend a clip, use that to join clips.
+- **Cost:** before generating anything that spends credits, quote the cost per clip and for the whole plan.
+- **Sound:** keep the model's music if it fits. Leave the narrator out of the clips.
+- **Voice-over:** write one prompt for the whole video. Give each clip its own line with the clip's name and start time, and finish every line before the next clip begins. Use short lines of about 2 words per second. Close with the end card lines (who it is from, the occasion). Add a voice note: the speaker, the tone, the language and the accent. Give the subtitles under it.
+- **Plan file:** one document with the clips in order and, for each clip, the images to attach, the length and the prompt, then the voice-over.
+
+### Multi-angle routes (when the user asks)
+
 Pick the route from the images the user has:
 
-| Route | Images | Where |
+| Route | Images | When |
 | --- | --- | --- |
-| Ingredients | up to 3: the set plus up to 2 sheets | Flow (Ingredients to Video) or Higgsfield references. The Gemini app uses an uploaded photo as the first frame, so it cannot combine references. |
-| First frame | one scene photo | Gemini app, Flow or Higgsfield; the route for more than 2 characters |
-| First and last frame | two photos | Flow or Higgsfield; for transformations (shrink, grow, swap places) |
+| References | the set plus the sheets | any model that takes reference images |
+| First frame | one scene photo | models that open on an exact image; the route for more than 2 characters |
+| First and last frame | two photos | models that take start and end frames; for transformations (shrink, grow, swap places) |
 
 One 8-second beat sheet per shot, 3 to 4 actions, ending on the payoff:
 
@@ -151,6 +170,8 @@ Speech and shot rules:
 - Longer pieces are several 8-second shots joined afterwards. For a whole video, write the script first as a scene table (time, visual, spoken line, subtitle, source).
 
 ## Limits to plan around
+
+These come from past runs in specific models. Check the limits of whatever model you use.
 
 - Nano Banana Pro holds up to **5 people** from up to 14 reference images. More than 5 in one image drift: build in steps (5 first, then add the rest by editing).
 - Veo takes up to **3 reference images** and makes **8-second** clips. For more than 2 characters, animate a finished scene photo instead of the separate sheets.
