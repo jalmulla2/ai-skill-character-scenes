@@ -11,14 +11,14 @@ If `personal.md` exists in this folder, read it first; it overrides the defaults
 
 | Mode | Makes | Needs |
 | --- | --- | --- |
-| 1 Character | one realistic four-panel sheet | the details below; optional clothing or logo reference images |
+| 1 Character | one realistic four-panel sheet; style versions of it (style lab) | the details below; optional clothing or logo reference images |
 | 2 Pixel | a pixel version and its SVG | the realistic sheet |
 | 3 Scene | an empty set, and optionally a scene photo with the characters placed | set details; the sheets, for placement |
 | 4 Video | clips; default is the Simple route (one locked angle per clip), or a motion-graphics video built in code | the empty set and the character sheets; for motion graphics, a style reference and brand assets |
 
 ## Choosing the mode
 
-Take the mode from the ask: "make a character" or "create him/her" = Character; "pixel version" = Pixel; "the office / room / set / background" = Scene; "video / animate / clip / make him say / motion graphics" = Video. An ask that spans several runs them in order, one mode per reply, so the user can run each prompt before the next. If the mode is unclear, ask which one.
+Take the mode from the ask: "make a character", "create him/her" or "try her in other styles / make him 3D / cartoon version" = Character; "pixel version" = Pixel; "the office / room / set / background" = Scene; "video / animate / clip / make him say / motion graphics" = Video. An ask that spans several runs them in order, one mode per reply, so the user can run each prompt before the next. If the mode is unclear, ask which one.
 
 ## Intake: ask, or Auto
 
@@ -74,6 +74,7 @@ Use the template in [references/sheet-prompt.md](references/sheet-prompt.md): fo
 - **Clothing and logo references.** When the user supplies them, attach clothing first, then logos, and open the prompt by saying what each image is ("Image 1 is the team shirt and image 2 is the team crest"). Describe the clothing in words too (colour, pattern, collar, cuffs, stripes, trim), since a reference alone often comes out wrong. Place each logo by position ("on the left side of the chest, over the heart, small, sharp and exactly as in image 2"). Leave out maker's logos and sponsors nobody asked for. AVOID then reads "no emblems or badges other than the supplied logo" and allows that logo's own text. References show the garment alone: never a photo of a real person wearing it.
 - **Chest details** (logo, lanyard, badge): frame panels 1 and 2 from the top of the head down to mid-chest, not to the tops of the shoulders, or the detail never shows. Otherwise the face panels stop at the tops of the shoulders.
 - **Role tells.** Each character gets a role prop and one look trait. Characters who will share a scene differ clearly in age, hair and props.
+- **Style versions (style lab).** To show a character in other styles, start from the real sheet, never a figure drawn from shapes in code. Run `scripts/style_lab.py` (cut out, join head to body, then a board of up to 20 styles, each with its own proportions) and show the board before anything else. Code changes proportions, shapes, line, colour and finish. It can't change the pose or redraw the face: for that, or for a true 3D-film look, use the style's image-model line from [references/style-catalogue.md](references/style-catalogue.md) with the sheet attached. When the user says the styles look too alike, change the proportions (`--look`), not only the filter.
 - **Mini or cartoon version**: from the finished sheet, "a stylised 3D animated version, about four heads tall, a cartoon version of the adult, not a real child", keeping the same facial hair and outfit so it reads as the same person.
 - **Trying a new look**: first ask for one image with three outfit options side by side.
 - **Keeping a face while changing clothes**: attach his current sheet "for face, facial hair and build only".
@@ -206,6 +207,7 @@ Keep one realistic sheet per character, named `<Name> Character Sheet.jpg`; a ne
 - [ ] Recurring cast: its descriptions changed first (see personal.md, if present)
 - [ ] Character: one complete prompt; facial features in detail; headwear rule right for the look; eyes open; panel 3 headless; chest framing if a logo or badge matters
 - [ ] Sheet checked (faces match across panels, props, colours, logo, no extra emblems, dress details) and filed as "<Name> Character Sheet.jpg"
+- [ ] Style versions: built from the real sheet; head join checked; board shown before animating; proportions differ between styles; pose or face changes go to the image model
 - [ ] Pixel: base figure kept, inside the box, lineup checked, filed
 - [ ] Scene: empty set with a named spot per character; logos only if asked; scene photo images in the stated order, ≤ 5 people per generation
 - [ ] Video (Simple route): empty set + sheets only; one locked angle and one action per clip; nobody sits down, stands up or moves furniture; nobody touches the set; continuity guards; cost quoted; one timed voice-over for the whole video with subtitles
